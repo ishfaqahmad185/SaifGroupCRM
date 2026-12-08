@@ -1,0 +1,1583 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{88172515-955C-49A7-97EF-6D9DECD58F27}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SaifGroupCRM</RootNamespace>
+    <AssemblyName>SaifGroupCRM</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BCrypt.Net-Core, Version=1.6.0.0, Culture=neutral, PublicKeyToken=4d63bfbfdfd3c6e4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\BCrypt.Net-Core.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.5.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="ClosedXML, Version=0.95.4.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\ClosedXML.dll</HintPath>
+    </Reference>
+    <Reference Include="CorePush, Version=3.0.12.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\CorePush.dll</HintPath>
+    </Reference>
+    <Reference Include="DAL_C4NET, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\DAL_C4NET.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=6.1.1.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.6.1.1\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=6.1.1.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.Interfaces.6.1.1\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.System.Drawing, Version=6.1.1.0, Culture=neutral, PublicKeyToken=2308d35469c9bac0, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.System.Drawing.6.1.1\lib\net462\EPPlus.System.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelNumberFormat, Version=1.0.10.0, Culture=neutral, PublicKeyToken=23c6f5d73be07eca, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\ExcelNumberFormat.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=7.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.7.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=1.4.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.1.4.1\lib\net46\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>bin\Microsoft.Office.Interop.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="Otp.NET, Version=1.2.2.0, Culture=neutral, PublicKeyToken=38a48df817e173a6, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Otp.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="PhoneNumbers, Version=8.13.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\libphonenumber-csharp.8.13.2\lib\netstandard2.0\PhoneNumbers.dll</HintPath>
+    </Reference>
+    <Reference Include="PowerDACLib, Version=1.0.6.0, Culture=neutral">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\PowerDACLib.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=1.2.5.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.1.7.1\lib\net461\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.IO.FileSystem.Primitives, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\System.IO.FileSystem.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Packaging, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\System.IO.Packaging.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\System.Net.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Text.Encodings.Web, Version=7.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.7.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=7.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.7.0.1\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks" />
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="AspNet.ScriptManager.bootstrap">
+      <HintPath>..\packages\AspNet.ScriptManager.bootstrap.3.4.1\lib\net45\AspNet.ScriptManager.bootstrap.dll</HintPath>
+    </Reference>
+    <Reference Include="AspNet.ScriptManager.jQuery">
+      <HintPath>..\packages\AspNet.ScriptManager.jQuery.3.4.1\lib\net45\AspNet.ScriptManager.jQuery.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ScriptManager.MSAjax">
+      <HintPath>..\packages\Microsoft.AspNet.ScriptManager.MSAjax.5.0.0\lib\net45\Microsoft.ScriptManager.MSAjax.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ScriptManager.WebForms">
+      <HintPath>..\packages\Microsoft.AspNet.ScriptManager.WebForms.5.0.0\lib\net45\Microsoft.ScriptManager.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Web.Optimization.WebForms">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.WebForms.1.1.3\lib\net45\Microsoft.AspNet.Web.Optimization.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.FriendlyUrls">
+      <HintPath>..\packages\Microsoft.AspNet.FriendlyUrls.Core.1.0.2\lib\net45\Microsoft.AspNet.FriendlyUrls.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="About.aspx" />
+    <Content Include="assets\css\animate.css" />
+    <Content Include="assets\css\bootstrap-datetimepicker.min.css" />
+    <Content Include="assets\css\bootstrap.css" />
+    <Content Include="assets\css\bootstrap.min.css" />
+    <Content Include="assets\css\CustomCss.css" />
+    <Content Include="assets\css\dataTables.bootstrap4.min.css" />
+    <Content Include="assets\css\feather.css" />
+    <Content Include="assets\css\font-awesome.min.css" />
+    <Content Include="assets\css\fullcalendar.min.css" />
+    <Content Include="assets\css\line-awesome.min.css" />
+    <Content Include="assets\css\select2.min.css" />
+    <Content Include="assets\css\style.css" />
+    <Content Include="assets\css\theme-settings.css" />
+    <Content Include="assets\External_Javascript\FacebookIntegration.js" />
+    <Content Include="assets\External_Javascript\jquery.blockUI.js" />
+    <Content Include="assets\External_Javascript\moment.min.js" />
+    <Content Include="assets\fonts\Feather.svg" />
+    <Content Include="assets\fonts\fontawesome-webfont.svg" />
+    <Content Include="assets\fonts\line-awesome.svg" />
+    <Content Include="assets\fonts\MaterialIcons-Regular.svg" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-brands-400.svg" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-regular-400.svg" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-solid-900.svg" />
+    <Content Include="assets\global\plugins.bundle.css" />
+    <Content Include="assets\global\plugins.bundle.js" />
+    <Content Include="assets\global\plugins.bundle.rtl.css" />
+    <Content Include="assets\global\scripts.bundle.js" />
+    <Content Include="assets\global\style.bundle.css" />
+    <Content Include="assets\img\adwords.png" />
+    <Content Include="assets\img\attachment.png" />
+    <Content Include="assets\img\c-logo.png" />
+    <Content Include="assets\img\c-logo2.png" />
+    <Content Include="assets\img\c-logo3.png" />
+    <Content Include="assets\img\circle.png" />
+    <Content Include="assets\img\commingSoon.gif" />
+    <Content Include="assets\img\Comming_Soon.gif" />
+    <Content Include="assets\img\csv.png" />
+    <Content Include="assets\img\facebook.png" />
+    <Content Include="assets\img\facebook1.png" />
+    <Content Include="assets\img\facebook2.png" />
+    <Content Include="assets\img\facebook3.png" />
+    <Content Include="assets\img\favicon.png" />
+    <Content Include="assets\img\flags\ad.png" />
+    <Content Include="assets\img\flags\ae.png" />
+    <Content Include="assets\img\flags\af.png" />
+    <Content Include="assets\img\flags\ag.png" />
+    <Content Include="assets\img\flags\ai.png" />
+    <Content Include="assets\img\flags\al.png" />
+    <Content Include="assets\img\flags\am.png" />
+    <Content Include="assets\img\flags\ao.png" />
+    <Content Include="assets\img\flags\ar.png" />
+    <Content Include="assets\img\flags\as.png" />
+    <Content Include="assets\img\flags\at.png" />
+    <Content Include="assets\img\flags\au.png" />
+    <Content Include="assets\img\flags\aw.png" />
+    <Content Include="assets\img\flags\ax.png" />
+    <Content Include="assets\img\flags\az.png" />
+    <Content Include="assets\img\flags\ba.png" />
+    <Content Include="assets\img\flags\bb.png" />
+    <Content Include="assets\img\flags\bd.png" />
+    <Content Include="assets\img\flags\be.png" />
+    <Content Include="assets\img\flags\bf.png" />
+    <Content Include="assets\img\flags\bg.png" />
+    <Content Include="assets\img\flags\bh.png" />
+    <Content Include="assets\img\flags\bi.png" />
+    <Content Include="assets\img\flags\bj.png" />
+    <Content Include="assets\img\flags\bl.png" />
+    <Content Include="assets\img\flags\bm.png" />
+    <Content Include="assets\img\flags\bn.png" />
+    <Content Include="assets\img\flags\bo.png" />
+    <Content Include="assets\img\flags\bq.png" />
+    <Content Include="assets\img\flags\br.png" />
+    <Content Include="assets\img\flags\bs.png" />
+    <Content Include="assets\img\flags\bt.png" />
+    <Content Include="assets\img\flags\bv.png" />
+    <Content Include="assets\img\flags\bw.png" />
+    <Content Include="assets\img\flags\by.png" />
+    <Content Include="assets\img\flags\bz.png" />
+    <Content Include="assets\img\flags\ca.png" />
+    <Content Include="assets\img\flags\cc.png" />
+    <Content Include="assets\img\flags\cd.png" />
+    <Content Include="assets\img\flags\cf.png" />
+    <Content Include="assets\img\flags\cg.png" />
+    <Content Include="assets\img\flags\ch.png" />
+    <Content Include="assets\img\flags\ci.png" />
+    <Content Include="assets\img\flags\ck.png" />
+    <Content Include="assets\img\flags\cl.png" />
+    <Content Include="assets\img\flags\cm.png" />
+    <Content Include="assets\img\flags\cn.png" />
+    <Content Include="assets\img\flags\co.png" />
+    <Content Include="assets\img\flags\cr.png" />
+    <Content Include="assets\img\flags\cu.png" />
+    <Content Include="assets\img\flags\cv.png" />
+    <Content Include="assets\img\flags\cw.png" />
+    <Content Include="assets\img\flags\cx.png" />
+    <Content Include="assets\img\flags\cy.png" />
+    <Content Include="assets\img\flags\cz.png" />
+    <Content Include="assets\img\flags\de.png" />
+    <Content Include="assets\img\flags\dj.png" />
+    <Content Include="assets\img\flags\dk.png" />
+    <Content Include="assets\img\flags\dm.png" />
+    <Content Include="assets\img\flags\do.png" />
+    <Content Include="assets\img\flags\dz.png" />
+    <Content Include="assets\img\flags\ec.png" />
+    <Content Include="assets\img\flags\ee.png" />
+    <Content Include="assets\img\flags\eg.png" />
+    <Content Include="assets\img\flags\er.png" />
+    <Content Include="assets\img\flags\es.png" />
+    <Content Include="assets\img\flags\et.png" />
+    <Content Include="assets\img\flags\fi.png" />
+    <Content Include="assets\img\flags\fj.png" />
+    <Content Include="assets\img\flags\fk.png" />
+    <Content Include="assets\img\flags\fm.png" />
+    <Content Include="assets\img\flags\fo.png" />
+    <Content Include="assets\img\flags\fr.png" />
+    <Content Include="assets\img\flags\ga.png" />
+    <Content Include="assets\img\flags\gb.png" />
+    <Content Include="assets\img\flags\gd.png" />
+    <Content Include="assets\img\flags\ge.png" />
+    <Content Include="assets\img\flags\gf.png" />
+    <Content Include="assets\img\flags\gg.png" />
+    <Content Include="assets\img\flags\gh.png" />
+    <Content Include="assets\img\flags\gi.png" />
+    <Content Include="assets\img\flags\gl.png" />
+    <Content Include="assets\img\flags\gm.png" />
+    <Content Include="assets\img\flags\gn.png" />
+    <Content Include="assets\img\flags\gp.png" />
+    <Content Include="assets\img\flags\gq.png" />
+    <Content Include="assets\img\flags\gr.png" />
+    <Content Include="assets\img\flags\gs.png" />
+    <Content Include="assets\img\flags\gt.png" />
+    <Content Include="assets\img\flags\gu.png" />
+    <Content Include="assets\img\flags\gw.png" />
+    <Content Include="assets\img\flags\gy.png" />
+    <Content Include="assets\img\flags\hk.png" />
+    <Content Include="assets\img\flags\hn.png" />
+    <Content Include="assets\img\flags\hr.png" />
+    <Content Include="assets\img\flags\ht.png" />
+    <Content Include="assets\img\flags\hu.png" />
+    <Content Include="assets\img\flags\id.png" />
+    <Content Include="assets\img\flags\ie.png" />
+    <Content Include="assets\img\flags\il.png" />
+    <Content Include="assets\img\flags\im.png" />
+    <Content Include="assets\img\flags\in.png" />
+    <Content Include="assets\img\flags\io.png" />
+    <Content Include="assets\img\flags\iq.png" />
+    <Content Include="assets\img\flags\ir.png" />
+    <Content Include="assets\img\flags\is.png" />
+    <Content Include="assets\img\flags\it.png" />
+    <Content Include="assets\img\flags\je.png" />
+    <Content Include="assets\img\flags\jm.png" />
+    <Content Include="assets\img\flags\jo.png" />
+    <Content Include="assets\img\flags\jp.png" />
+    <Content Include="assets\img\flags\ke.png" />
+    <Content Include="assets\img\flags\kg.png" />
+    <Content Include="assets\img\flags\kh.png" />
+    <Content Include="assets\img\flags\ki.png" />
+    <Content Include="assets\img\flags\km.png" />
+    <Content Include="assets\img\flags\kn.png" />
+    <Content Include="assets\img\flags\kp.png" />
+    <Content Include="assets\img\flags\kr.png" />
+    <Content Include="assets\img\flags\kw.png" />
+    <Content Include="assets\img\flags\ky.png" />
+    <Content Include="assets\img\flags\kz.png" />
+    <Content Include="assets\img\flags\la.png" />
+    <Content Include="assets\img\flags\lb.png" />
+    <Content Include="assets\img\flags\lc.png" />
+    <Content Include="assets\img\flags\li.png" />
+    <Content Include="assets\img\flags\lk.png" />
+    <Content Include="assets\img\flags\lr.png" />
+    <Content Include="assets\img\flags\ls.png" />
+    <Content Include="assets\img\flags\lt.png" />
+    <Content Include="assets\img\flags\lu.png" />
+    <Content Include="assets\img\flags\lv.png" />
+    <Content Include="assets\img\flags\ly.png" />
+    <Content Include="assets\img\flags\ma.png" />
+    <Content Include="assets\img\flags\mc.png" />
+    <Content Include="assets\img\flags\md.png" />
+    <Content Include="assets\img\flags\me.png" />
+    <Content Include="assets\img\flags\mg.png" />
+    <Content Include="assets\img\flags\mh.png" />
+    <Content Include="assets\img\flags\mk.png" />
+    <Content Include="assets\img\flags\ml.png" />
+    <Content Include="assets\img\flags\mm.png" />
+    <Content Include="assets\img\flags\mn.png" />
+    <Content Include="assets\img\flags\mo.png" />
+    <Content Include="assets\img\flags\mp.png" />
+    <Content Include="assets\img\flags\mq.png" />
+    <Content Include="assets\img\flags\mr.png" />
+    <Content Include="assets\img\flags\ms.png" />
+    <Content Include="assets\img\flags\mt.png" />
+    <Content Include="assets\img\flags\mu.png" />
+    <Content Include="assets\img\flags\mv.png" />
+    <Content Include="assets\img\flags\mw.png" />
+    <Content Include="assets\img\flags\mx.png" />
+    <Content Include="assets\img\flags\my.png" />
+    <Content Include="assets\img\flags\mz.png" />
+    <Content Include="assets\img\flags\na.png" />
+    <Content Include="assets\img\flags\nc.png" />
+    <Content Include="assets\img\flags\ne.png" />
+    <Content Include="assets\img\flags\nf.png" />
+    <Content Include="assets\img\flags\ng.png" />
+    <Content Include="assets\img\flags\ni.png" />
+    <Content Include="assets\img\flags\nl.png" />
+    <Content Include="assets\img\flags\no.png" />
+    <Content Include="assets\img\flags\np.png" />
+    <Content Include="assets\img\flags\nr.png" />
+    <Content Include="assets\img\flags\nu.png" />
+    <Content Include="assets\img\flags\nz.png" />
+    <Content Include="assets\img\flags\om.png" />
+    <Content Include="assets\img\flags\pa.png" />
+    <Content Include="assets\img\flags\pe.png" />
+    <Content Include="assets\img\flags\pf.png" />
+    <Content Include="assets\img\flags\pg.png" />
+    <Content Include="assets\img\flags\ph.png" />
+    <Content Include="assets\img\flags\pk.png" />
+    <Content Include="assets\img\flags\pl.png" />
+    <Content Include="assets\img\flags\pm.png" />
+    <Content Include="assets\img\flags\pn.png" />
+    <Content Include="assets\img\flags\pr.png" />
+    <Content Include="assets\img\flags\ps.png" />
+    <Content Include="assets\img\flags\pt.png" />
+    <Content Include="assets\img\flags\pw.png" />
+    <Content Include="assets\img\flags\py.png" />
+    <Content Include="assets\img\flags\qa.png" />
+    <Content Include="assets\img\flags\re.png" />
+    <Content Include="assets\img\flags\ro.png" />
+    <Content Include="assets\img\flags\rs.png" />
+    <Content Include="assets\img\flags\ru.png" />
+    <Content Include="assets\img\flags\rw.png" />
+    <Content Include="assets\img\flags\sa.png" />
+    <Content Include="assets\img\flags\sb.png" />
+    <Content Include="assets\img\flags\sc.png" />
+    <Content Include="assets\img\flags\sd.png" />
+    <Content Include="assets\img\flags\se.png" />
+    <Content Include="assets\img\flags\sg.png" />
+    <Content Include="assets\img\flags\sh.png" />
+    <Content Include="assets\img\flags\si.png" />
+    <Content Include="assets\img\flags\sk.png" />
+    <Content Include="assets\img\flags\sl.png" />
+    <Content Include="assets\img\flags\sm.png" />
+    <Content Include="assets\img\flags\sn.png" />
+    <Content Include="assets\img\flags\so.png" />
+    <Content Include="assets\img\flags\sr.png" />
+    <Content Include="assets\img\flags\ss.png" />
+    <Content Include="assets\img\flags\st.png" />
+    <Content Include="assets\img\flags\sv.png" />
+    <Content Include="assets\img\flags\sx.png" />
+    <Content Include="assets\img\flags\sy.png" />
+    <Content Include="assets\img\flags\sz.png" />
+    <Content Include="assets\img\flags\tc.png" />
+    <Content Include="assets\img\flags\td.png" />
+    <Content Include="assets\img\flags\tf.png" />
+    <Content Include="assets\img\flags\tg.png" />
+    <Content Include="assets\img\flags\th.png" />
+    <Content Include="assets\img\flags\tj.png" />
+    <Content Include="assets\img\flags\tk.png" />
+    <Content Include="assets\img\flags\tl.png" />
+    <Content Include="assets\img\flags\tm.png" />
+    <Content Include="assets\img\flags\tn.png" />
+    <Content Include="assets\img\flags\to.png" />
+    <Content Include="assets\img\flags\tr.png" />
+    <Content Include="assets\img\flags\tt.png" />
+    <Content Include="assets\img\flags\tv.png" />
+    <Content Include="assets\img\flags\tw.png" />
+    <Content Include="assets\img\flags\tz.png" />
+    <Content Include="assets\img\flags\ua.png" />
+    <Content Include="assets\img\flags\ug.png" />
+    <Content Include="assets\img\flags\um.png" />
+    <Content Include="assets\img\flags\us.png" />
+    <Content Include="assets\img\flags\uy.png" />
+    <Content Include="assets\img\flags\uz.png" />
+    <Content Include="assets\img\flags\va.png" />
+    <Content Include="assets\img\flags\vc.png" />
+    <Content Include="assets\img\flags\ve.png" />
+    <Content Include="assets\img\flags\vg.png" />
+    <Content Include="assets\img\flags\vi.png" />
+    <Content Include="assets\img\flags\vn.png" />
+    <Content Include="assets\img\flags\vu.png" />
+    <Content Include="assets\img\flags\wf.png" />
+    <Content Include="assets\img\flags\ws.png" />
+    <Content Include="assets\img\flags\ye.png" />
+    <Content Include="assets\img\flags\yt.png" />
+    <Content Include="assets\img\flags\za.png" />
+    <Content Include="assets\img\flags\zm.png" />
+    <Content Include="assets\img\flags\zw.png" />
+    <Content Include="assets\img\Image_2.png" />
+    <Content Include="assets\img\img-01.jpg" />
+    <Content Include="assets\img\linkedin.png" />
+    <Content Include="assets\img\loader.gif" />
+    <Content Include="assets\img\logo.png" />
+    <Content Include="assets\img\logo1.png" />
+    <Content Include="assets\img\logo2.png" />
+    <Content Include="assets\img\logo23.png" />
+    <Content Include="assets\img\pdf.png" />
+    <Content Include="assets\img\placeholder.jpg" />
+    <Content Include="assets\img\profiles\avatar-01.jpg" />
+    <Content Include="assets\img\profiles\avatar-02.jpg" />
+    <Content Include="assets\img\profiles\avatar-03.jpg" />
+    <Content Include="assets\img\profiles\avatar-04.jpg" />
+    <Content Include="assets\img\profiles\avatar-05.jpg" />
+    <Content Include="assets\img\profiles\avatar-06.jpg" />
+    <Content Include="assets\img\profiles\avatar-07.jpg" />
+    <Content Include="assets\img\profiles\avatar-08.jpg" />
+    <Content Include="assets\img\profiles\avatar-09.jpg" />
+    <Content Include="assets\img\profiles\avatar-10.jpg" />
+    <Content Include="assets\img\profiles\avatar-11.jpg" />
+    <Content Include="assets\img\profiles\avatar-12.jpg" />
+    <Content Include="assets\img\profiles\avatar-13.jpg" />
+    <Content Include="assets\img\profiles\avatar-14.jpg" />
+    <Content Include="assets\img\profiles\avatar-15.jpg" />
+    <Content Include="assets\img\profiles\avatar-16.jpg" />
+    <Content Include="assets\img\profiles\avatar-17.jpg" />
+    <Content Include="assets\img\profiles\avatar-18.jpg" />
+    <Content Include="assets\img\profiles\avatar-19.jpg" />
+    <Content Include="assets\img\profiles\avatar-20.jpg" />
+    <Content Include="assets\img\profiles\avatar-21.jpg" />
+    <Content Include="assets\img\profiles\avatar-22.jpg" />
+    <Content Include="assets\img\profiles\avatar-23.jpg" />
+    <Content Include="assets\img\profiles\avatar-24.jpg" />
+    <Content Include="assets\img\profiles\avatar-25.jpg" />
+    <Content Include="assets\img\profiles\avatar-26.jpg" />
+    <Content Include="assets\img\profiles\avatar-27.jpg" />
+    <Content Include="assets\img\profiles\avatar-28.jpg" />
+    <Content Include="assets\img\profiles\avatar-29.jpg" />
+    <Content Include="assets\img\profiles\avatar-30.jpg" />
+    <Content Include="assets\img\Report-Preview.png" />
+    <Content Include="assets\img\reports.png" />
+    <Content Include="assets\img\s-logo.png" />
+    <Content Include="assets\img\spinner-1.gif" />
+    <Content Include="assets\img\Spinning arrows.gif" />
+    <Content Include="assets\img\system-user.png" />
+    <Content Include="assets\img\task.png" />
+    <Content Include="assets\img\tik-tok.png" />
+    <Content Include="assets\img\typeform.png" />
+    <Content Include="assets\img\TypeForm1.png" />
+    <Content Include="assets\img\TypeForm2.png" />
+    <Content Include="assets\img\TypeForm3.png" />
+    <Content Include="assets\img\TypeForm4.png" />
+    <Content Include="assets\img\user.jpg" />
+    <Content Include="assets\img\video-call.jpg" />
+    <Content Include="assets\img\web%281%29.png" />
+    <Content Include="assets\img\web.png" />
+    <Content Include="assets\img\wordpress.png" />
+    <Content Include="assets\js\apex.min.js" />
+    <Content Include="assets\js\app.js" />
+    <Content Include="assets\js\bootstrap-datetimepicker.min.js" />
+    <Content Include="assets\js\bootstrap.js" />
+    <Content Include="assets\js\bootstrap.min.js" />
+    <Content Include="assets\js\canvasjs.js" />
+    <Content Include="assets\js\chart.js" />
+    <Content Include="assets\js\chartsLine.js" />
+    <Content Include="assets\js\dataTables.bootstrap4.min.js" />
+    <Content Include="assets\js\form-validation.js" />
+    <Content Include="assets\js\fullcalendar.min.js" />
+    <Content Include="assets\js\jquery-3.5.0.min.js" />
+    <Content Include="assets\js\jquery-ui.min.js" />
+    <Content Include="assets\js\jquery.dataTables.min.js" />
+    <Content Include="assets\js\jquery.disableAutoFill.js" />
+    <Content Include="assets\js\jquery.fullcalendar.js" />
+    <Content Include="assets\js\jquery.slimscroll.js" />
+    <Content Include="assets\js\jquery.slimscroll.min.js" />
+    <Content Include="assets\js\linebar.min.js" />
+    <Content Include="assets\js\moment.min.js" />
+    <Content Include="assets\js\morris.js" />
+    <Content Include="assets\js\Morrisjs.js" />
+    <Content Include="assets\js\piechart.js" />
+    <Content Include="assets\js\popper.min.js" />
+    <Content Include="assets\js\select2.min.js" />
+    <Content Include="assets\js\sticky.js" />
+    <Content Include="assets\js\theme-settings.js" />
+    <Content Include="assets\plugins\bootstrap-datepicker\bootstrap-datepicker.min.css" />
+    <Content Include="assets\plugins\bootstrap-datepicker\bootstrap-datepicker.min.js" />
+    <Content Include="assets\plugins\bootstrap-datepicker\flatpickr.min.css" />
+    <Content Include="assets\plugins\bootstrap-datepicker\flatpickr.min.js" />
+    <Content Include="assets\plugins\bootstrap-tagsinput\bootstrap-tagsinput.css" />
+    <Content Include="assets\plugins\bootstrap-tagsinput\bootstrap-tagsinput.js" />
+    <Content Include="assets\plugins\bootstrap-tagsinput\bootstrap-tagsinput.min.js" />
+    <Content Include="assets\plugins\morris\morris.css" />
+    <Content Include="assets\plugins\morris\morris.js" />
+    <Content Include="assets\plugins\morris\morris.min.js" />
+    <Content Include="assets\plugins\raphael\raphael.min.js" />
+    <Content Include="assets\plugins\sticky-kit-master\dist\sticky-kit.js" />
+    <Content Include="assets\plugins\sticky-kit-master\dist\sticky-kit.min.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-ar-AR.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-bg-BG.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-ca-ES.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-cs-CZ.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-da-DK.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-de-DE.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-el-GR.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-es-ES.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-es-EU.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-fa-IR.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-fi-FI.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-fr-FR.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-gl-ES.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-he-IL.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-hr-HR.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-hu-HU.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-id-ID.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-it-IT.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-ja-JP.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-ko-KR.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-lt-LT.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-lt-LV.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-mn-MN.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-nb-NO.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-nl-NL.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-pl-PL.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-pt-BR.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-pt-PT.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-ro-RO.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-ru-RU.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-sk-SK.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-sl-SI.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-sr-RS-Latin.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-sr-RS.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-sv-SE.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-ta-IN.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-th-TH.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-tr-TR.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-uk-UA.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-uz-UZ.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-vi-VN.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-zh-CN.js" />
+    <Content Include="assets\plugins\summernote\dist\lang\summernote-zh-TW.js" />
+    <Content Include="assets\plugins\summernote\dist\plugin\databasic\summernote-ext-databasic.css" />
+    <Content Include="assets\plugins\summernote\dist\plugin\databasic\summernote-ext-databasic.js" />
+    <Content Include="assets\plugins\summernote\dist\plugin\hello\summernote-ext-hello.js" />
+    <Content Include="assets\plugins\summernote\dist\plugin\specialchars\summernote-ext-specialchars.js" />
+    <Content Include="assets\plugins\summernote\dist\summernote-bs4.css" />
+    <Content Include="assets\plugins\summernote\dist\summernote-bs4.js" />
+    <Content Include="assets\plugins\summernote\dist\summernote-bs4.min.js" />
+    <Content Include="assets\plugins\summernote\dist\summernote-lite.css" />
+    <Content Include="assets\plugins\summernote\dist\summernote-lite.js" />
+    <Content Include="assets\plugins\summernote\dist\summernote-lite.min.js" />
+    <Content Include="assets\plugins\summernote\dist\summernote.css" />
+    <Content Include="assets\plugins\summernote\dist\summernote.js" />
+    <Content Include="assets\plugins\summernote\dist\summernote.min.js" />
+    <Content Include="Auth\ConfirmOTP.aspx" />
+    <Content Include="Auth\ForgetPassword.aspx" />
+    <Content Include="Auth\Login.aspx" />
+    <Content Include="Auth\NewPassword.aspx" />
+    <Content Include="Auth\SuccessMsg.aspx" />
+    <Content Include="bin\AspNet.ScriptManager.bootstrap.dll" />
+    <Content Include="bin\AspNet.ScriptManager.jQuery.dll" />
+    <Content Include="bin\BCrypt.Net-Core.dll" />
+    <Content Include="bin\ClosedXML %282%29.pdb" />
+    <Content Include="bin\ClosedXML.dll" />
+    <Content Include="bin\CorePush.dll" />
+    <Content Include="bin\DAL_C4NET.dll" />
+    <Content Include="bin\DocumentFormat.OpenXml.dll" />
+    <Content Include="bin\ExcelNumberFormat.dll" />
+    <Content Include="bin\Microsoft.AspNet.FriendlyUrls.dll" />
+    <Content Include="bin\Microsoft.AspNet.Web.Optimization.WebForms.dll" />
+    <Content Include="bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll" />
+    <Content Include="bin\Microsoft.Extensions.DependencyInjection.Abstractions.xml" />
+    <Content Include="bin\Microsoft.Office.Interop.Excel.dll" />
+    <Content Include="bin\Microsoft.ScriptManager.MSAjax.dll" />
+    <Content Include="bin\Microsoft.ScriptManager.WebForms.dll" />
+    <Content Include="bin\Microsoft.Web.Infrastructure.dll" />
+    <Content Include="bin\Newtonsoft.Json.dll" />
+    <Content Include="bin\Otp.NET.dll" />
+    <Content Include="bin\PowerDACLib.dll" />
+    <Content Include="bin\roslyn\csc.exe" />
+    <Content Include="bin\roslyn\csi.exe" />
+    <Content Include="bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll" />
+    <Content Include="bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll" />
+    <Content Include="bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll" />
+    <Content Include="bin\roslyn\Microsoft.Win32.Primitives.dll" />
+    <Content Include="bin\roslyn\System.AppContext.dll" />
+    <Content Include="bin\roslyn\System.Collections.Immutable.dll" />
+    <Content Include="bin\roslyn\System.Console.dll" />
+    <Content Include="bin\roslyn\System.Diagnostics.DiagnosticSource.dll" />
+    <Content Include="bin\roslyn\System.Diagnostics.FileVersionInfo.dll" />
+    <Content Include="bin\roslyn\System.Diagnostics.StackTrace.dll" />
+    <Content Include="bin\roslyn\System.Globalization.Calendars.dll" />
+    <Content Include="bin\roslyn\System.IO.Compression.dll" />
+    <Content Include="bin\roslyn\System.IO.Compression.ZipFile.dll" />
+    <Content Include="bin\roslyn\System.IO.FileSystem.dll" />
+    <Content Include="bin\roslyn\System.IO.FileSystem.Primitives.dll" />
+    <Content Include="bin\roslyn\System.Net.Http.dll" />
+    <Content Include="bin\roslyn\System.Net.Sockets.dll" />
+    <Content Include="bin\roslyn\System.Reflection.Metadata.dll" />
+    <Content Include="bin\roslyn\System.Runtime.InteropServices.RuntimeInformation.dll" />
+    <Content Include="bin\roslyn\System.Security.Cryptography.Algorithms.dll" />
+    <Content Include="bin\roslyn\System.Security.Cryptography.Encoding.dll" />
+    <Content Include="bin\roslyn\System.Security.Cryptography.Primitives.dll" />
+    <Content Include="bin\roslyn\System.Security.Cryptography.X509Certificates.dll" />
+    <Content Include="bin\roslyn\System.Text.Encoding.CodePages.dll" />
+    <Content Include="bin\roslyn\System.Threading.Tasks.Extensions.dll" />
+    <Content Include="bin\roslyn\System.ValueTuple.dll" />
+    <Content Include="bin\roslyn\System.Xml.ReaderWriter.dll" />
+    <Content Include="bin\roslyn\System.Xml.XmlDocument.dll" />
+    <Content Include="bin\roslyn\System.Xml.XPath.dll" />
+    <Content Include="bin\roslyn\System.Xml.XPath.XDocument.dll" />
+    <Content Include="bin\roslyn\vbc.exe" />
+    <Content Include="bin\roslyn\VBCSCompiler.exe" />
+    <Content Include="bin\System.Buffers.dll" />
+    <Content Include="bin\System.IO.FileSystem.Primitives.dll" />
+    <Content Include="bin\System.IO.Packaging.dll" />
+    <Content Include="bin\System.Memory.dll" />
+    <Content Include="bin\System.Net.Http.dll" />
+    <Content Include="bin\System.Net.Http.Formatting.dll" />
+    <Content Include="bin\System.Numerics.Vectors.dll" />
+    <Content Include="bin\System.Runtime.CompilerServices.Unsafe.dll" />
+    <Content Include="bin\System.Web.Http.dll" />
+    <Content Include="bin\System.Web.Http.WebHost.dll" />
+    <Content Include="bin\System.Web.Mvc.dll" />
+    <Content Include="bin\System.Web.Optimization.dll" />
+    <Content Include="bin\System.Web.Razor.dll" />
+    <Content Include="bin\System.Web.WebPages.Deployment.dll" />
+    <Content Include="bin\System.Web.WebPages.dll" />
+    <Content Include="bin\System.Web.WebPages.Razor.dll" />
+    <Content Include="bin\WebGrease.dll" />
+    <Content Include="Contact.aspx" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\Site.css" />
+    <Content Include="CRM\404Error.aspx" />
+    <Content Include="CRM\505Error.aspx" />
+    <Content Include="CRM\Privacy.aspx" />
+    <Content Include="CRM\Terms.aspx" />
+    <Content Include="Default.aspx" />
+    <Content Include="Default2.aspx" />
+    <Content Include="DefaultPage2.aspx" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap-theme.css.map" />
+    <Content Include="assets\ColdCallingFilesCold Calling %281%29.xlsx" />
+    <Content Include="assets\ColdCallingFiles\Cold Calling %281%29.xls" />
+    <Content Include="assets\ColdCallingFiles\Cold Calling %281%29.xlsx" />
+    <Content Include="assets\ColdCallingFiles\Cold Calling01202022124346910-32.csv" />
+    <Content Include="assets\ColdCallingFiles\Cold Calling01202022124910176-32.csv" />
+    <Content Include="assets\ColdCallingFiles\Cold Calling01202022124953480-32.csv" />
+    <Content Include="assets\ColdCallingFiles\Cold Calling01202022131607601-16.csv" />
+    <Content Include="assets\ColdCallingFiles\Cold Calling01202022131747995-16.csv" />
+    <Content Include="assets\ColdCallingFiles\Cold Calling01202022163917736-16.csv" />
+    <Content Include="assets\css\bootstrap.css.map" />
+    <Content Include="assets\css\bootstrap.min.css.map" />
+    <Content Include="assets\fonts\CircularStd-Black.woff" />
+    <Content Include="assets\fonts\CircularStd-BlackItalic.woff" />
+    <Content Include="assets\fonts\CircularStd-Bold.woff" />
+    <Content Include="assets\fonts\CircularStd-BoldItalic.woff" />
+    <Content Include="assets\fonts\CircularStd-Book.woff" />
+    <Content Include="assets\fonts\CircularStd-BookItalic.woff" />
+    <Content Include="assets\fonts\CircularStd-Medium.woff" />
+    <Content Include="assets\fonts\CircularStd-MediumItalic.woff" />
+    <Content Include="assets\fonts\Feather.ttf" />
+    <Content Include="assets\fonts\Feather.woff" />
+    <Content Include="assets\fonts\fontawesome-webfont.eot" />
+    <Content Include="assets\fonts\fontawesome-webfont.ttf" />
+    <Content Include="assets\fonts\fontawesome-webfont.woff" />
+    <Content Include="assets\fonts\fontawesome-webfont.woff2" />
+    <Content Include="assets\fonts\FontAwesome.otf" />
+    <Content Include="assets\fonts\line-awesome.eot" />
+    <Content Include="assets\fonts\line-awesome.ttf" />
+    <Content Include="assets\fonts\line-awesome.woff" />
+    <Content Include="assets\fonts\line-awesome.woff2" />
+    <Content Include="assets\fonts\MaterialIcons-Regular.eot" />
+    <Content Include="assets\fonts\MaterialIcons-Regular.ttf" />
+    <Content Include="assets\fonts\MaterialIcons-Regular.woff" />
+    <Content Include="assets\fonts\MaterialIcons-Regular.woff2" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-brands-400.eot" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-brands-400.ttf" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-brands-400.woff" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-brands-400.woff2" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-brands-400d41d.eot" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-regular-400.eot" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-regular-400.ttf" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-regular-400.woff" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-regular-400.woff2" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-regular-400d41d.eot" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-solid-900.eot" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-solid-900.ttf" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-solid-900.woff" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-solid-900.woff2" />
+    <Content Include="assets\global\fonts\%40fortawesome\fa-solid-900d41d.eot" />
+    <Content Include="assets\js\bootstrap.js.map" />
+    <Content Include="assets\js\bootstrap.min.js.map" />
+    <Content Include="assets\js\popper.min.js.map" />
+    <Content Include="assets\plugins\summernote\dist\font\summernote.eot" />
+    <Content Include="assets\plugins\summernote\dist\font\summernote.ttf" />
+    <Content Include="assets\plugins\summernote\dist\font\summernote.woff" />
+    <Content Include="assets\Uploads\8\Jan-YYYY\868f7206-c411-479e-ac65-171e5bef563a-ETEA.pdf" />
+    <Content Include="bin\DAL_C4NET.dll.refresh" />
+    <Content Include="bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" />
+    <Content Include="bin\roslyn\csc.exe.config" />
+    <Content Include="bin\roslyn\csc.rsp" />
+    <Content Include="bin\roslyn\csi.exe.config" />
+    <Content Include="bin\roslyn\csi.rsp" />
+    <Content Include="bin\roslyn\Microsoft.CSharp.Core.targets" />
+    <Content Include="bin\roslyn\Microsoft.Managed.Core.targets" />
+    <Content Include="bin\roslyn\Microsoft.VisualBasic.Core.targets" />
+    <Content Include="bin\roslyn\vbc.exe.config" />
+    <Content Include="bin\roslyn\vbc.rsp" />
+    <Content Include="bin\roslyn\VBCSCompiler.exe.config" />
+    <Content Include="Master\MasterPage.Master" />
+    <Content Include="Portals\Clients\ChangeProjectInBluk.aspx" />
+    <Content Include="Portals\Clients\TranferLead.aspx" />
+    <Content Include="Portals\Clients\TranferLeadDelMember.aspx" />
+    <Content Include="Portals\Configurations\CCMCSettings.aspx" />
+    <Content Include="Portals\Integrations\CommingSoon.aspx" />
+    <Content Include="Portals\Integrations\CreateWhatsappTemplate.aspx" />
+    <Content Include="Portals\Integrations\CustomApi.aspx" />
+    <Content Include="Portals\Integrations\GoogleAds.aspx" />
+    <Content Include="Portals\Integrations\ImportClientsInBulk.aspx" />
+    <Content Include="Portals\Integrations\Integrations.aspx" />
+    <Content Include="Portals\Integrations\TypeForm.aspx" />
+    <Content Include="Portals\Integrations\Whatsapp.aspx" />
+    <Content Include="Portals\Integrations\WhatsAppConfiguration.aspx" />
+    <Content Include="Portals\Integrations\WhatsappSingle.aspx" />
+    <Content Include="Portals\Integrations\WhatsappTemplate.aspx" />
+    <Content Include="Portals\Reports\CCMCReports.aspx" />
+    <Content Include="README.md" />
+    <None Include="Scripts\jquery-3.4.1.intellisense.js" />
+    <Content Include="Master\SiteService.asmx" />
+    <Content Include="Portals\Activities\Activities.aspx" />
+    <Content Include="Portals\Clients\AssignClientsInBluk.aspx" />
+    <Content Include="Portals\Clients\ClientDetail.aspx" />
+    <Content Include="Portals\Clients\Clients.aspx" />
+    <Content Include="Portals\Clients\project-kanban-view.aspx" />
+    <Content Include="Portals\Clients\test.aspx" />
+    <Content Include="Portals\Clients\UnAssignLeads.aspx" />
+    <Content Include="Portals\Clients\UpdateStatus.aspx" />
+    <Content Include="Portals\ColdCalling\AssignColdCallingData.aspx" />
+    <Content Include="Portals\ColdCalling\ColdCallingData.aspx" />
+    <Content Include="Portals\ColdCalling\DeleteColdCallingData.aspx" />
+    <Content Include="Portals\ColdCalling\ImportDataBulk.aspx" />
+    <Content Include="Portals\ColdCalling\RemoveAssignColdCalling.aspx" />
+    <Content Include="Portals\Companies\Project.aspx" />
+    <Content Include="Portals\Configurations\AssignedTo.aspx" />
+    <Content Include="Portals\Configurations\AssignedToHoD.aspx" />
+    <Content Include="Portals\Configurations\AssignToTeamLead.aspx" />
+    <Content Include="Portals\Configurations\Statuses.aspx" />
+    <Content Include="Portals\Dashboard\Dashboard.aspx" />
+    <Content Include="Portals\FollowUps\FollowUps.aspx" />
+    <Content Include="Portals\Integrations\FacebookLeads.aspx" />
+    <Content Include="Portals\Integrations\LinkFbPage.aspx" />
+    <Content Include="Portals\Inventory\Inventory.aspx" />
+    <Content Include="Portals\Inventory\InventoryData.aspx" />
+    <Content Include="Portals\ManageNotifications\ManageNotifications.aspx" />
+    <Content Include="Portals\ManageTeam\ManageTeam.aspx" />
+    <Content Include="Portals\ManageTeam\TeamMemberInfo.aspx" />
+    <Content Include="Portals\Profile\MyProfile.aspx" />
+    <Content Include="Portals\ProjectFile\ProjectFile.aspx" />
+    <Content Include="Portals\Settings\Settings.aspx" />
+    <Content Include="Portals\Task\TaskView.aspx" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.js" />
+    <Content Include="Scripts\jquery-3.4.1.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\WebForms\DetailsView.js" />
+    <Content Include="Scripts\WebForms\Focus.js" />
+    <Content Include="Scripts\WebForms\GridView.js" />
+    <Content Include="Scripts\WebForms\Menu.js" />
+    <Content Include="Scripts\WebForms\MenuStandards.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjax.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxApplicationServices.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxComponentModel.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxCore.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxGlobalization.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxHistory.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxNetwork.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxSerialization.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxTimer.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxWebForms.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxWebServices.js" />
+    <Content Include="Scripts\WebForms\SmartNav.js" />
+    <Content Include="Scripts\WebForms\TreeView.js" />
+    <Content Include="Scripts\WebForms\WebForms.js" />
+    <Content Include="Scripts\WebForms\WebParts.js" />
+    <Content Include="Scripts\WebForms\WebUIValidation.js" />
+    <Content Include="UploadFiles\ColdCallingFiles\Application01262022093536873-1.xml" />
+    <Content Include="UploadFiles\ColdCallingFiles\logo2_1024x102402082022122803480-1.png" />
+    <Content Include="UploadFiles\ColdCallingFiles\Nicepage-4.4.302082022122930097-1.exe" />
+    <Content Include="UploadFiles\InventoryFiles\Nicepage-4.4.3-02082022122739275-1.exe" />
+    <Content Include="UserControl\Messages.ascx" />
+    <Content Include="UserControl\ProgressBar.ascx" />
+    <Content Include="UserControl\UC_Pagination.ascx" />
+    <Content Include="Web.config" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022101133863-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022101309322-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022101309322-103312022110044597-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022101340114-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022101340114-103312022110141930-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022101511470-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022101548723-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022101807115-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022101845179-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022101926334-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022101944016-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022102032539-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022102223499-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022102258498-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022102340690-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022102420330-0.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022103459683-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022103548733-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022103708583-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01242022113323152-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01262022093550185-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01262022105443719-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01262022105538127-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01262022105617975-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01262022110120957-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01262022110212551-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01262022110542941-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01262022110854192-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01262022111805641-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01262022112106526-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01282022092053984-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01282022092130189-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01282022103643326-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01282022104017013-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01282022104702978-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01282022105153855-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01282022105318843-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01282022105427421-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01282022105642162-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01282022105933230-1.csv" />
+    <Content Include="UploadFiles\ColdCallingFiles\Cold Calling01282022113549960-1.csv" />
+    <Content Include="UploadFiles\ProjectFiles\12\Jun-YYYY\5b4dcf86-95b8-4750-89d4-865b14ede85d-MCQs for Dentistry - PDF Room.pdf" />
+    <Content Include="UploadFiles\ProjectFiles\12\Jun-YYYY\cff031a9-6619-4fcb-9ed9-90eb7cd71b46-Visitors not allowed.pdf" />
+    <Content Include="UploadFiles\ProjectFiles\8\Jan-YYYY\a11c9d4c-1b33-42e5-b110-980ef580e320-Invoice-15-Jan-2022-11-49-05-AM.pdf" />
+    <Content Include="Uploads\ExcelFiles\Inventory Formet101122022100429212-6.csv" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Code\BLL\ActivitylogRepository.cs" />
+    <Compile Include="App_Code\BLL\AppRepository.cs" />
+    <Compile Include="App_Code\BLL\CCMCSettingsRepository.cs" />
+    <Compile Include="App_Code\BLL\ColdCallingFollowUpRepository.cs" />
+    <Compile Include="App_Code\BLL\ColdCallingRepository.cs" />
+    <Compile Include="App_Code\BLL\CompaniesRepository.cs" />
+    <Compile Include="App_Code\BLL\ConfigurationsRepository.cs" />
+    <Compile Include="App_Code\BLL\DashboardRepository.cs" />
+    <Compile Include="App_Code\BLL\EmailRepository.cs" />
+    <Compile Include="App_Code\BLL\FacebookIntegrationRepository.cs" />
+    <Compile Include="App_Code\BLL\FollowUpRepository.cs" />
+    <Compile Include="App_Code\BLL\GenericDDLRepository.cs" />
+    <Compile Include="App_Code\BLL\InventoryRepository.cs" />
+    <Compile Include="App_Code\BLL\logrepository.cs" />
+    <Compile Include="App_Code\BLL\NotificationDataAccessLayer.cs" />
+    <Compile Include="App_Code\BLL\NotificationRepository.cs" />
+    <Compile Include="App_Code\BLL\ProjectFileRepository.cs" />
+    <Compile Include="App_Code\BLL\StatusesRepository.cs" />
+    <Compile Include="App_Code\BLL\TaskRepository.cs" />
+    <Compile Include="App_Code\BLL\TeamRepository.cs" />
+    <Compile Include="App_Code\BLL\UserRepository.cs" />
+    <Content Include="App_Code\DBHelper.cs" />
+    <Compile Include="About.aspx.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="About.aspx.designer.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Code\BLL\WhatsAppChatRepository.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Auth\ConfirmOTP.aspx.cs">
+      <DependentUpon>ConfirmOTP.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Auth\ConfirmOTP.aspx.designer.cs">
+      <DependentUpon>ConfirmOTP.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Auth\ForgetPassword.aspx.cs">
+      <DependentUpon>ForgetPassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Auth\ForgetPassword.aspx.designer.cs">
+      <DependentUpon>ForgetPassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Auth\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Auth\Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Auth\NewPassword.aspx.cs">
+      <DependentUpon>NewPassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Auth\NewPassword.aspx.designer.cs">
+      <DependentUpon>NewPassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Auth\SuccessMsg.aspx.cs">
+      <DependentUpon>SuccessMsg.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Auth\SuccessMsg.aspx.designer.cs">
+      <DependentUpon>SuccessMsg.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Contact.aspx.cs">
+      <DependentUpon>Contact.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Contact.aspx.designer.cs">
+      <DependentUpon>Contact.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\ClientsController.cs" />
+    <Compile Include="Controller\CustomApiController.cs" />
+    <Compile Include="Controller\FollowUpsController.cs" />
+    <Compile Include="Controller\GoogleLeadsController.cs" />
+    <Compile Include="Controller\TikTokController.cs" />
+    <Compile Include="Controller\TypoFormController.cs" />
+    <Compile Include="Controller\WebhooksController.cs" />
+    <Compile Include="Controller\WhatsappController.cs" />
+    <Compile Include="Controller\WordPressContectFormController.cs" />
+    <Compile Include="CRM\404Error.aspx.cs">
+      <DependentUpon>404Error.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CRM\404Error.aspx.designer.cs">
+      <DependentUpon>404Error.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CRM\505Error.aspx.cs">
+      <DependentUpon>505Error.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CRM\505Error.aspx.designer.cs">
+      <DependentUpon>505Error.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CRM\Privacy.aspx.cs">
+      <DependentUpon>Privacy.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CRM\Privacy.aspx.designer.cs">
+      <DependentUpon>Privacy.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CRM\Terms.aspx.cs">
+      <DependentUpon>Terms.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CRM\Terms.aspx.designer.cs">
+      <DependentUpon>Terms.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Default2.aspx.cs">
+      <DependentUpon>Default2.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default2.aspx.designer.cs">
+      <DependentUpon>Default2.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DefaultPage2.aspx.cs">
+      <DependentUpon>DefaultPage2.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DefaultPage2.aspx.designer.cs">
+      <DependentUpon>DefaultPage2.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helper\EmailHelper.cs" />
+    <Compile Include="Helper\ExtentionMethods.cs" />
+    <Compile Include="Helper\ForgetPasswordHelper.cs" />
+    <Compile Include="Helper\GenericHelper.cs" />
+    <Compile Include="Helper\Hashing.cs" />
+    <Compile Include="Helper\NotificationService.cs" />
+    <Compile Include="Helper\SendNotification.cs" />
+    <Compile Include="Helper\Smtp.cs" />
+    <Compile Include="Helper\Status.cs" />
+    <Compile Include="Helper\WhatsappHelper.cs" />
+    <Compile Include="Master\MasterPage.Master.cs">
+      <DependentUpon>MasterPage.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Master\MasterPage.Master.designer.cs">
+      <DependentUpon>MasterPage.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Master\SiteService.asmx.cs">
+      <DependentUpon>SiteService.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Models\ActivitiesLog.cs" />
+    <Compile Include="Models\AppNotification.cs" />
+    <Compile Include="Models\CCMCSettingsModel.cs" />
+    <Compile Include="Models\ColdCallingData.cs" />
+    <Compile Include="Models\ColdCallingModel.cs" />
+    <Compile Include="Models\Company.cs" />
+    <Compile Include="Models\ConfigStatuses.cs" />
+    <Compile Include="Models\CreateWhatsappTemplateModel.cs" />
+    <Compile Include="Models\CrmConfigurations.cs" />
+    <Compile Include="Models\CrmIntegrations.cs" />
+    <Compile Include="Models\CustomDataModel.cs" />
+    <Compile Include="Models\Dashboards.cs" />
+    <Compile Include="Models\EmailTemplate.cs" />
+    <Compile Include="Models\Error.cs" />
+    <Compile Include="Models\FacebookIntegration.cs" />
+    <Compile Include="Models\FcmNotificationSetting.cs" />
+    <Compile Include="Models\FirebaseResponse.cs" />
+    <Compile Include="Models\FollowUps.cs" />
+    <Compile Include="Models\GoogleAdsModel.cs" />
+    <Compile Include="Models\InventoryExcel.cs" />
+    <Compile Include="Models\JsonData.cs" />
+    <Compile Include="Models\MediaUploadSessionResponse.cs" />
+    <Compile Include="Models\NotificationModel.cs" />
+    <Compile Include="Models\Notifications.cs" />
+    <Compile Include="Models\ProjectFile.cs" />
+    <Compile Include="Models\SessionResponse.cs" />
+    <Compile Include="Models\SuccessResponse.cs" />
+    <Compile Include="Models\Tasks.cs" />
+    <Compile Include="Models\Team.cs" />
+    <Compile Include="Models\TypoForm.cs" />
+    <Compile Include="Models\User.cs" />
+    <Compile Include="Models\WCF7Model.cs" />
+    <Compile Include="Models\WhatappModel.cs" />
+    <Compile Include="Models\WhatsAppChat.cs" />
+    <Compile Include="Models\WhatsAppMessage.cs" />
+    <Compile Include="Models\WhatsappMessageTemplate.cs" />
+    <Compile Include="Models\WhatsappSettings.cs" />
+    <Compile Include="Models\WhatsappTemplate.cs" />
+    <Compile Include="Portals\Activities\Activities.aspx.cs">
+      <DependentUpon>Activities.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Activities\Activities.aspx.designer.cs">
+      <DependentUpon>Activities.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Clients\AssignClientsInBluk.aspx.cs">
+      <DependentUpon>AssignClientsInBluk.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Clients\AssignClientsInBluk.aspx.designer.cs">
+      <DependentUpon>AssignClientsInBluk.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Clients\ChangeProjectInBluk.aspx.cs">
+      <DependentUpon>ChangeProjectInBluk.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Clients\ChangeProjectInBluk.aspx.designer.cs">
+      <DependentUpon>ChangeProjectInBluk.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Clients\ClientDetail.aspx.cs">
+      <DependentUpon>ClientDetail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Clients\ClientDetail.aspx.designer.cs">
+      <DependentUpon>ClientDetail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Clients\Clients.aspx.cs">
+      <DependentUpon>Clients.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Clients\Clients.aspx.designer.cs">
+      <DependentUpon>Clients.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Clients\project-kanban-view.aspx.cs">
+      <DependentUpon>project-kanban-view.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Clients\project-kanban-view.aspx.designer.cs">
+      <DependentUpon>project-kanban-view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Clients\test.aspx.cs">
+      <DependentUpon>test.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Clients\test.aspx.designer.cs">
+      <DependentUpon>test.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Clients\TranferLead.aspx.cs">
+      <DependentUpon>TranferLead.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Clients\TranferLead.aspx.designer.cs">
+      <DependentUpon>TranferLead.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Clients\TranferLeadDelMember.aspx.cs">
+      <DependentUpon>TranferLeadDelMember.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Clients\TranferLeadDelMember.aspx.designer.cs">
+      <DependentUpon>TranferLeadDelMember.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Clients\UnAssignLeads.aspx.cs">
+      <DependentUpon>UnAssignLeads.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Clients\UnAssignLeads.aspx.designer.cs">
+      <DependentUpon>UnAssignLeads.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Clients\UpdateStatus.aspx.cs">
+      <DependentUpon>UpdateStatus.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Clients\UpdateStatus.aspx.designer.cs">
+      <DependentUpon>UpdateStatus.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\ColdCalling\AssignColdCallingData.aspx.cs">
+      <DependentUpon>AssignColdCallingData.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\ColdCalling\AssignColdCallingData.aspx.designer.cs">
+      <DependentUpon>AssignColdCallingData.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\ColdCalling\ColdCallingData.aspx.cs">
+      <DependentUpon>ColdCallingData.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\ColdCalling\ColdCallingData.aspx.designer.cs">
+      <DependentUpon>ColdCallingData.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\ColdCalling\DeleteColdCallingData.aspx.cs">
+      <DependentUpon>DeleteColdCallingData.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\ColdCalling\DeleteColdCallingData.aspx.designer.cs">
+      <DependentUpon>DeleteColdCallingData.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\ColdCalling\ImportDataBulk.aspx.cs">
+      <DependentUpon>ImportDataBulk.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\ColdCalling\ImportDataBulk.aspx.designer.cs">
+      <DependentUpon>ImportDataBulk.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\ColdCalling\RemoveAssignColdCalling.aspx.cs">
+      <DependentUpon>RemoveAssignColdCalling.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\ColdCalling\RemoveAssignColdCalling.aspx.designer.cs">
+      <DependentUpon>RemoveAssignColdCalling.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Companies\Project.aspx.cs">
+      <DependentUpon>Project.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Companies\Project.aspx.designer.cs">
+      <DependentUpon>Project.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Configurations\AssignedTo.aspx.cs">
+      <DependentUpon>AssignedTo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Configurations\AssignedTo.aspx.designer.cs">
+      <DependentUpon>AssignedTo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Configurations\AssignedToHoD.aspx.cs">
+      <DependentUpon>AssignedToHoD.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Configurations\AssignedToHoD.aspx.designer.cs">
+      <DependentUpon>AssignedToHoD.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Configurations\AssignToTeamLead.aspx.cs">
+      <DependentUpon>AssignToTeamLead.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Configurations\AssignToTeamLead.aspx.designer.cs">
+      <DependentUpon>AssignToTeamLead.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Configurations\CCMCSettings.aspx.cs">
+      <DependentUpon>CCMCSettings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Configurations\CCMCSettings.aspx.designer.cs">
+      <DependentUpon>CCMCSettings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Configurations\Statuses.aspx.cs">
+      <DependentUpon>Statuses.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Configurations\Statuses.aspx.designer.cs">
+      <DependentUpon>Statuses.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Dashboard\Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Dashboard\Dashboard.aspx.designer.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\FollowUps\FollowUps.aspx.cs">
+      <DependentUpon>FollowUps.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\FollowUps\FollowUps.aspx.designer.cs">
+      <DependentUpon>FollowUps.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Integrations\CommingSoon.aspx.cs">
+      <DependentUpon>CommingSoon.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Integrations\CommingSoon.aspx.designer.cs">
+      <DependentUpon>CommingSoon.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Integrations\CreateWhatsappTemplate.aspx.cs">
+      <DependentUpon>CreateWhatsappTemplate.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Integrations\CreateWhatsappTemplate.aspx.designer.cs">
+      <DependentUpon>CreateWhatsappTemplate.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Integrations\CustomApi.aspx.cs">
+      <DependentUpon>CustomApi.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Integrations\CustomApi.aspx.designer.cs">
+      <DependentUpon>CustomApi.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Integrations\FacebookLeads.aspx.cs">
+      <DependentUpon>FacebookLeads.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Integrations\FacebookLeads.aspx.designer.cs">
+      <DependentUpon>FacebookLeads.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Integrations\GoogleAds.aspx.cs">
+      <DependentUpon>GoogleAds.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Integrations\GoogleAds.aspx.designer.cs">
+      <DependentUpon>GoogleAds.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Integrations\ImportClientsInBulk.aspx.cs">
+      <DependentUpon>ImportClientsInBulk.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Integrations\ImportClientsInBulk.aspx.designer.cs">
+      <DependentUpon>ImportClientsInBulk.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Integrations\Integrations.aspx.cs">
+      <DependentUpon>Integrations.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Integrations\Integrations.aspx.designer.cs">
+      <DependentUpon>Integrations.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Integrations\LinkFbPage.aspx.cs">
+      <DependentUpon>LinkFbPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Integrations\LinkFbPage.aspx.designer.cs">
+      <DependentUpon>LinkFbPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Integrations\TypeForm.aspx.cs">
+      <DependentUpon>TypeForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Integrations\TypeForm.aspx.designer.cs">
+      <DependentUpon>TypeForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Integrations\Whatsapp.aspx.cs">
+      <DependentUpon>Whatsapp.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Integrations\Whatsapp.aspx.designer.cs">
+      <DependentUpon>Whatsapp.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Integrations\WhatsAppConfiguration.aspx.cs">
+      <DependentUpon>WhatsAppConfiguration.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Integrations\WhatsAppConfiguration.aspx.designer.cs">
+      <DependentUpon>WhatsAppConfiguration.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Integrations\WhatsappSingle.aspx.cs">
+      <DependentUpon>WhatsappSingle.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Integrations\WhatsappSingle.aspx.designer.cs">
+      <DependentUpon>WhatsappSingle.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Integrations\WhatsappTemplate.aspx.cs">
+      <DependentUpon>WhatsappTemplate.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Integrations\WhatsappTemplate.aspx.designer.cs">
+      <DependentUpon>WhatsappTemplate.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Inventory\Inventory.aspx.cs">
+      <DependentUpon>Inventory.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Inventory\Inventory.aspx.designer.cs">
+      <DependentUpon>Inventory.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Inventory\InventoryData.aspx.cs">
+      <DependentUpon>InventoryData.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Inventory\InventoryData.aspx.designer.cs">
+      <DependentUpon>InventoryData.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\ManageNotifications\ManageNotifications.aspx.cs">
+      <DependentUpon>ManageNotifications.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\ManageNotifications\ManageNotifications.aspx.designer.cs">
+      <DependentUpon>ManageNotifications.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\ManageTeam\ManageTeam.aspx.cs">
+      <DependentUpon>ManageTeam.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\ManageTeam\ManageTeam.aspx.designer.cs">
+      <DependentUpon>ManageTeam.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\ManageTeam\TeamMemberInfo.aspx.cs">
+      <DependentUpon>TeamMemberInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\ManageTeam\TeamMemberInfo.aspx.designer.cs">
+      <DependentUpon>TeamMemberInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Profile\MyProfile.aspx.cs">
+      <DependentUpon>MyProfile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Profile\MyProfile.aspx.designer.cs">
+      <DependentUpon>MyProfile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\ProjectFile\ProjectFile.aspx.cs">
+      <DependentUpon>ProjectFile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\ProjectFile\ProjectFile.aspx.designer.cs">
+      <DependentUpon>ProjectFile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Reports\CCMCReports.aspx.cs">
+      <DependentUpon>CCMCReports.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Reports\CCMCReports.aspx.designer.cs">
+      <DependentUpon>CCMCReports.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Settings\Settings.aspx.cs">
+      <DependentUpon>Settings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Settings\Settings.aspx.designer.cs">
+      <DependentUpon>Settings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portals\Task\TaskView.aspx.cs">
+      <DependentUpon>TaskView.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portals\Task\TaskView.aspx.designer.cs">
+      <DependentUpon>TaskView.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UserControl\Messages.ascx.cs">
+      <DependentUpon>Messages.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\Messages.ascx.designer.cs">
+      <DependentUpon>Messages.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\ProgressBar.ascx.cs">
+      <DependentUpon>ProgressBar.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\UC_Pagination.ascx.cs">
+      <DependentUpon>UC_Pagination.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\UC_Pagination.ascx.designer.cs">
+      <DependentUpon>UC_Pagination.ascx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="bin\publish\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.4.1.min.map" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>50192</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:52729/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
